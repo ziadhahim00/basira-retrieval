@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "failures": [],
+  "checks": {
+    "vectors_shape": [
+      137500,
+      384
+    ],
+    "nonfinite_values": 0,
+    "max_norm_deviation": 1.7881393432617188E-07,
+    "duplicate_chunk_ids": 0,
+    "documents_in_index": 71837,
+    "knowledge_fingerprint_matches": true,
+    "chunks_with_missing_document": 0,
+    "chunks_of_disabled_documents": 0,
+    "stale_chunks_other_release": 0,
+    "invalid_offsets": 0,
+    "enabled_documents_not_indexed": 0
+  },
+  "index": "S1-multilingual-e5-small-C1-tok256-o32-v1-b18011771d",
+  "release_id": "rel-20261220T153241-7153b5"
+}

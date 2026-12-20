@@ -1,0 +1,6 @@
+14ca88e312f32587e9af84bb99c1a3472ca09d4dd4df32ed387e5579867eab54  ./E_LEXICAL_V1_config.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./code/basira_exp/__init__.py
+0a5861b1ece65cf2f4a61a8b957b858ecbdc26118b6ce84beafbe990826290b7  ./code/basira_exp/engine.py
+5cf664033b50935b6dcfda8ce983abb12b28b5e93d02e9b13b504d66908b1254  ./code/basira_exp/reference.py
+8e33c6dc4b8905a7e87df3afb694a148874f708e3fb789ff95b71db3541a97b2  ./code/basira_exp/surahs.py
+642211e55210f5237218caa1afea5dcf2cbe7b3a97d03725f8a8f232f27839c5  ./raw/E_LEXICAL_V1_dev_rankings.jsonl

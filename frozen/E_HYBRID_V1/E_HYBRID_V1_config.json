@@ -1,0 +1,150 @@
+{
+ "engine_id": "E_HYBRID_V1",
+ "source_config_id": "HY9_best (Sprint 6)",
+ "frozen_at": "2026-12-20",
+ "status": "owner-approved hybrid engine (owner decision 2026-12-20T08:02Z). NOT the default: E_LEXICAL_V1 stays the default engine until the final evaluation. Not installed as a production engine by this freeze.",
+ "config": {
+  "fusion": "weighted reciprocal rank fusion",
+  "k": 60,
+  "weight_lexical": 0.6,
+  "weight_semantic": 0.4,
+  "candidate_depth_lexical": 50,
+  "candidate_depth_semantic": 50,
+  "lexical_engine": "E_LEXICAL_V1 (frozen), Strategy D + E4 reference recognition, candidate pool before budget",
+  "semantic_engine": "E_SEMANTIC_V1 (frozen), multilingual-e5-small @614241f6, C1 chunks, exact dot product, max-chunk aggregation",
+  "reference_protection": "R2: a resolved Quran/hadith reference is served by the E_LEXICAL_V1 path unchanged (model not called); invalid or ambiguous references return no documents with an explicit status",
+  "query_routing": "Q2: resolved reference -> lexical only; everything else -> hybrid",
+  "abstention": "disabled by default (A0)",
+  "tie_break": "fused score desc, best single-engine rank asc, lexical rank asc (absent last), document_id asc",
+  "evidence_stage": "after fusion: id/hash/intact-text validation, enabled flag, optional material-type filter, 36,000-character budget, top 20",
+  "code_constant": "basira_hybrid.engine.HY9 == {'lexical':'D','fusion':'wrrf','k':60,'wL':0.6,'wS':0.4,'depth_L':50,'depth_S':50,'reference':'R2','routing':'Q2','abstain':None}",
+  "semantic_unavailable": "engine refuses to start on index/DB fingerprint mismatch; with lexical_fallback=True it serves E_LEXICAL_V1 with status lexical_fallback_semantic_unavailable and hybrid=False"
+ },
+ "documented_options_not_enabled": {
+  "abstention_A1": {
+   "rule": "abstain when the top-3 lexical candidates' max query-group coverage < 0.5",
+   "status": "available, OFF by default",
+   "dev": "6/8 correct, 1/48 false (Q028), nDCG@10 -0.0051 on E_HYBRID_V1; threshold set on the same 8 no-answer queries, no generalisation claimed",
+   "metrics_v4": {
+    "ndcg@10": 0.6981,
+    "recall@10": 0.4466,
+    "precision@10": 0.6417,
+    "mrr@10": 0.9132,
+    "hit_rate@10": 0.9375,
+    "ndcg@5": 0.728,
+    "judged_coverage@10": 1.0,
+    "grade3_in_top10": 191
+   },
+   "p95_ms": 531.6
+  },
+  "strategy_C_alternative": {
+   "config": "same as E_HYBRID_V1 with lexical Strategy C",
+   "status": "documented lower-cost alternative; no further experiments (owner decision)",
+   "metrics_v4": {
+    "ndcg@10": 0.6878,
+    "recall@10": 0.443,
+    "precision@10": 0.6375,
+    "mrr@10": 0.9271,
+    "hit_rate@10": 0.9375,
+    "ndcg@5": 0.7049,
+    "judged_coverage@10": 1.0,
+    "grade3_in_top10": 190
+   },
+   "p95_ms": 215.4
+  }
+ },
+ "knowledge_release": {
+  "release_id_used": "rel-20261220T054706-0be7c6",
+  "db_sha256_used": "c615448f84c80de15b294255f3058d76d195fc1e384143f32296788865e990fb",
+  "knowledge_fingerprint": "b18011771dd1fb7cb9fbb32bbed53cad8ef569ab0b617d917c969cd73a43ef66",
+  "documents": 71837,
+  "note": "knowledge.db is not stored in project files. Any rebuild from canonical/S0 with the same content fingerprint is compatible; release id and file sha256 change on every rebuild by design."
+ },
+ "dependencies": {
+  "frozen_engines": [
+   "P01/frozen/E_LEXICAL_V1",
+   "P01/frozen/E_SEMANTIC_V1"
+  ],
+  "semantic_index": "P01/sprint5/semantic_indexes/S1-multilingual-e5-small-C1-tok256-o32-v1-b18011771d/ (single persistent copy, not duplicated; SHA256SUMS in frozen/E_SEMANTIC_V1/index)",
+  "model": "intfloat/multilingual-e5-small @614241f622f53c4eeff9890bdc4f31cfecc418b3 (fingerprints in frozen/E_SEMANTIC_V1/model)",
+  "e0_helpers": "P01/sprint2/basira",
+  "metrics_code": "P01/sprint3/metrics.py (unchanged)",
+  "python": "3.13.18",
+  "environment_lock": "environment/requirements.lock.txt (copy of frozen/E_SEMANTIC_V1 lock; numpy 2.5.5, torch 2.16.0 CPU, transformers 5.27.1, tokenizers 0.23.3)"
+ },
+ "judgments": {
+  "version": "exploratory_ai_qrels_v4",
+  "file": "judgments/exploratory_ai_qrels_v4.jsonl",
+  "sha256": "5079e62a590e68285fcdd685f32afbae5e6e9594d8cacbf1161a5a2fb6ae03da",
+  "records": 2484,
+  "base": "v3 2,418 records unchanged",
+  "new": 66,
+  "status": "EXPLORATORY, AI-assisted. Not a human-validated benchmark. The 66 new records were graded in a single blind AI pass by the session that ran the experiments (reviewer ai-single-pass-sprint6-blind)."
+ },
+ "dev_metrics_v4": {
+  "set": "dev, 48 answerable + 8 no-answer; test set never opened",
+  "E_HYBRID_V1": {
+   "ndcg@10": 0.7032,
+   "recall@10": 0.4489,
+   "precision@10": 0.6437,
+   "mrr@10": 0.934,
+   "hit_rate@10": 0.9583,
+   "ndcg@5": 0.7329,
+   "judged_coverage@10": 1.0,
+   "grade3_in_top10": 191
+  },
+  "E_LEXICAL_V1": {
+   "ndcg@10": 0.6196,
+   "recall@10": 0.4121,
+   "precision@10": 0.5646,
+   "mrr@10": 0.8056,
+   "hit_rate@10": 0.9375,
+   "ndcg@5": 0.6305,
+   "judged_coverage@10": 1.0,
+   "grade3_in_top10": 165
+  },
+  "E_SEMANTIC_V1": {
+   "ndcg@10": 0.5187,
+   "recall@10": 0.2978,
+   "precision@10": 0.475,
+   "mrr@10": 0.7572,
+   "hit_rate@10": 0.8542,
+   "ndcg@5": 0.5612,
+   "judged_coverage@10": 1.0,
+   "grade3_in_top10": 162
+  },
+  "paired_vs_E_LEXICAL_V1": "+0.0836 nDCG@10, bootstrap 95% [0.053, 0.118], 31 wins / 12 ties / 5 losses; configuration selected on the same queries"
+ },
+ "reference_suite": "35 cases: detection 34/35, resolution 16/17, target Hit@1 17/17, invalid 6/6 status kept, 0 substitutes, 0 false detections (identical to E_LEXICAL_V1)",
+ "runtime_measured": {
+  "machine": "shared 4-core container, CPU only",
+  "p50_ms": 138.9,
+  "p95_ms": 462.5,
+  "mean_ms": 166.9,
+  "semantic_invocation_rate": 0.893,
+  "peak_rss_mb": 1730.0,
+  "cold_start_s": 15.92,
+  "stage_mean_ms": {
+   "document_aggregation_ms": 2.13,
+   "evidence_validation_ms": 3.86,
+   "fusion_protection_abstention_ms": 0.19,
+   "lexical_retrieval_ms": 122.67,
+   "lexical_signals_ms": 2.46,
+   "query_embedding_ms": 29.83,
+   "reference_check_ms": 0.07,
+   "routing_ms": 0.01,
+   "vector_search_ms": 5.4
+  },
+  "E_LEXICAL_V1_same_machine": {
+   "p50_ms": 69.9,
+   "p95_ms": 392.4,
+   "peak_rss_mb": 33.6,
+   "cold_start_s": 1.038
+  },
+  "note": "not yet measured on the owner's machine (backlog TB-05)"
+ },
+ "raw": {
+  "E_HYBRID_V1_dev_rankings.jsonl": "5dea786a0682cedb3090317d6706494f0499b655805928089a71918d8b502cfb"
+ },
+ "known_limitations": "see TECHNICAL_BACKLOG.md (TB-01..TB-05)"
+}

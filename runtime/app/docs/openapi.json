@@ -1,0 +1,2879 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Basira Knowledge API",
+    "version": "prototype-3",
+    "description": "Local-first, read-only evidence retrieval with three retrieval engines (lexical, semantic, hybrid). No LLM. Loopback only. Generated from basira/contract.py; the same schemas validate MCP and CLI input. Server version 3.0.0."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8770"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Local web UI (HTML).",
+        "operationId": "ui_",
+        "responses": {
+          "200": {
+            "description": "HTML page",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Liveness and active release.",
+        "operationId": "health_health",
+        "responses": {
+          "200": {
+            "description": "Active release readable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "service",
+                    "contract_version",
+                    "release_id"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "ok"
+                    },
+                    "service": {
+                      "type": "string",
+                      "const": "basira"
+                    },
+                    "contract_version": {
+                      "type": "string",
+                      "const": "prototype-3"
+                    },
+                    "release_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No readable active release.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/stats": {
+      "get": {
+        "summary": "Enabled document counts of the active release.",
+        "operationId": "stats_stats",
+        "responses": {
+          "200": {
+            "description": "Counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "contract_version": {
+                      "type": "string",
+                      "const": "prototype-3"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "const": "local_knowledge_prototype"
+                    },
+                    "release": {
+                      "type": "object",
+                      "required": [
+                        "release_id",
+                        "created_at"
+                      ],
+                      "properties": {
+                        "release_id": {
+                          "type": "string"
+                        },
+                        "parent_release_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "counts": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "material_types": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "review_labels": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "model_connected": {
+                      "type": "boolean",
+                      "const": false,
+                      "description": "no language model (LLM) is connected; the embedding model of the semantic and hybrid engines only ranks documents and is reported under `engines`"
+                    },
+                    "default_engine": {
+                      "type": "string",
+                      "const": "lexical"
+                    },
+                    "engines": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ],
+                      "properties": {
+                        "lexical": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "engine_id": {
+                              "type": "string"
+                            },
+                            "default": {
+                              "type": "boolean"
+                            },
+                            "loaded": {
+                              "type": "boolean"
+                            },
+                            "available": {
+                              "type": "boolean"
+                            },
+                            "requires_model": {
+                              "type": "boolean"
+                            },
+                            "model": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "index_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                null,
+                                "semantic_dependencies_missing",
+                                "semantic_model_unavailable",
+                                "semantic_index_unavailable",
+                                "semantic_index_incompatible",
+                                "semantic_index_corrupt",
+                                "semantic_runtime_unavailable"
+                              ]
+                            },
+                            "detail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "engine_id",
+                            "default",
+                            "loaded",
+                            "available",
+                            "requires_model",
+                            "model",
+                            "index_id",
+                            "reason",
+                            "detail"
+                          ]
+                        },
+                        "semantic": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "engine_id": {
+                              "type": "string"
+                            },
+                            "default": {
+                              "type": "boolean"
+                            },
+                            "loaded": {
+                              "type": "boolean"
+                            },
+                            "available": {
+                              "type": "boolean"
+                            },
+                            "requires_model": {
+                              "type": "boolean"
+                            },
+                            "model": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "index_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                null,
+                                "semantic_dependencies_missing",
+                                "semantic_model_unavailable",
+                                "semantic_index_unavailable",
+                                "semantic_index_incompatible",
+                                "semantic_index_corrupt",
+                                "semantic_runtime_unavailable"
+                              ]
+                            },
+                            "detail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "engine_id",
+                            "default",
+                            "loaded",
+                            "available",
+                            "requires_model",
+                            "model",
+                            "index_id",
+                            "reason",
+                            "detail"
+                          ]
+                        },
+                        "hybrid": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "engine_id": {
+                              "type": "string"
+                            },
+                            "default": {
+                              "type": "boolean"
+                            },
+                            "loaded": {
+                              "type": "boolean"
+                            },
+                            "available": {
+                              "type": "boolean"
+                            },
+                            "requires_model": {
+                              "type": "boolean"
+                            },
+                            "model": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "index_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                null,
+                                "semantic_dependencies_missing",
+                                "semantic_model_unavailable",
+                                "semantic_index_unavailable",
+                                "semantic_index_incompatible",
+                                "semantic_index_corrupt",
+                                "semantic_runtime_unavailable"
+                              ]
+                            },
+                            "detail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "engine_id",
+                            "default",
+                            "loaded",
+                            "available",
+                            "requires_model",
+                            "model",
+                            "index_id",
+                            "reason",
+                            "detail"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "contract_version",
+                    "mode",
+                    "release",
+                    "counts",
+                    "total",
+                    "material_types",
+                    "review_labels",
+                    "model_connected",
+                    "default_engine",
+                    "engines"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No readable active release.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/engines": {
+      "get": {
+        "summary": "Retrieval engines: default, loaded, available and the reason when not (never loads a model).",
+        "operationId": "engines_engines",
+        "responses": {
+          "200": {
+            "description": "Engine status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "contract_version",
+                    "release_id",
+                    "default_engine",
+                    "engines"
+                  ],
+                  "properties": {
+                    "contract_version": {
+                      "type": "string",
+                      "const": "prototype-3"
+                    },
+                    "release_id": {
+                      "type": "string"
+                    },
+                    "default_engine": {
+                      "type": "string",
+                      "const": "lexical"
+                    },
+                    "engines": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ],
+                      "properties": {
+                        "lexical": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "engine_id": {
+                              "type": "string"
+                            },
+                            "default": {
+                              "type": "boolean"
+                            },
+                            "loaded": {
+                              "type": "boolean"
+                            },
+                            "available": {
+                              "type": "boolean"
+                            },
+                            "requires_model": {
+                              "type": "boolean"
+                            },
+                            "model": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "index_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                null,
+                                "semantic_dependencies_missing",
+                                "semantic_model_unavailable",
+                                "semantic_index_unavailable",
+                                "semantic_index_incompatible",
+                                "semantic_index_corrupt",
+                                "semantic_runtime_unavailable"
+                              ]
+                            },
+                            "detail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "engine_id",
+                            "default",
+                            "loaded",
+                            "available",
+                            "requires_model",
+                            "model",
+                            "index_id",
+                            "reason",
+                            "detail"
+                          ]
+                        },
+                        "semantic": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "engine_id": {
+                              "type": "string"
+                            },
+                            "default": {
+                              "type": "boolean"
+                            },
+                            "loaded": {
+                              "type": "boolean"
+                            },
+                            "available": {
+                              "type": "boolean"
+                            },
+                            "requires_model": {
+                              "type": "boolean"
+                            },
+                            "model": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "index_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                null,
+                                "semantic_dependencies_missing",
+                                "semantic_model_unavailable",
+                                "semantic_index_unavailable",
+                                "semantic_index_incompatible",
+                                "semantic_index_corrupt",
+                                "semantic_runtime_unavailable"
+                              ]
+                            },
+                            "detail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "engine_id",
+                            "default",
+                            "loaded",
+                            "available",
+                            "requires_model",
+                            "model",
+                            "index_id",
+                            "reason",
+                            "detail"
+                          ]
+                        },
+                        "hybrid": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "engine_id": {
+                              "type": "string"
+                            },
+                            "default": {
+                              "type": "boolean"
+                            },
+                            "loaded": {
+                              "type": "boolean"
+                            },
+                            "available": {
+                              "type": "boolean"
+                            },
+                            "requires_model": {
+                              "type": "boolean"
+                            },
+                            "model": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "index_id": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "reason": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                null,
+                                "semantic_dependencies_missing",
+                                "semantic_model_unavailable",
+                                "semantic_index_unavailable",
+                                "semantic_index_incompatible",
+                                "semantic_index_corrupt",
+                                "semantic_runtime_unavailable"
+                              ]
+                            },
+                            "detail": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "engine_id",
+                            "default",
+                            "loaded",
+                            "available",
+                            "requires_model",
+                            "model",
+                            "index_id",
+                            "reason",
+                            "detail"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No readable active release.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "This document.",
+        "operationId": "openapi_openapi_json",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v2/evidence/retrieve": {
+      "post": {
+        "summary": "Search (tool search_knowledge).",
+        "operationId": "search_knowledge",
+        "responses": {
+          "200": {
+            "description": "Evidence results and a receipt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "contract_version": {
+                      "type": "string",
+                      "const": "prototype-3"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "const": "local_knowledge_prototype"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "evidence_available",
+                        "no_evidence"
+                      ]
+                    },
+                    "retrieval_id": {
+                      "type": "string"
+                    },
+                    "release_id": {
+                      "type": "string"
+                    },
+                    "profile": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "document_id": {
+                            "type": "string"
+                          },
+                          "content_hash": {
+                            "type": "string"
+                          },
+                          "text_hash": {
+                            "type": "string"
+                          },
+                          "material_type": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "reference": {
+                            "type": "string"
+                          },
+                          "original_url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "source_id": {
+                            "type": "string"
+                          },
+                          "source_name": {
+                            "type": "string"
+                          },
+                          "attribution": {
+                            "type": "string"
+                          },
+                          "language": {
+                            "type": "string"
+                          },
+                          "metadata": {
+                            "type": "object"
+                          },
+                          "grades": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "grade_id",
+                                "grade",
+                                "original_grade",
+                                "original_field",
+                                "scholar",
+                                "scholar_basis",
+                                "reference",
+                                "source",
+                                "entry_method",
+                                "recorded_at",
+                                "recorded_by",
+                                "status",
+                                "supersedes",
+                                "upstream_category",
+                                "notes"
+                              ],
+                              "properties": {
+                                "grade": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "original_grade": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "original_field": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "scholar": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "scholar_basis": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "reference": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "source": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "recorded_at": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "recorded_by": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "supersedes": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "upstream_category": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "notes": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "grade_id": {
+                                  "type": "string"
+                                },
+                                "entry_method": {
+                                  "type": "string",
+                                  "enum": [
+                                    "imported",
+                                    "manual"
+                                  ]
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "active"
+                                  ]
+                                }
+                              }
+                            },
+                            "description": "hadith only: active grades as recorded (imported and manual); [] = no grade recorded"
+                          },
+                          "review_status": {
+                            "type": "string"
+                          },
+                          "review_label": {
+                            "type": "string"
+                          },
+                          "inference_limits": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "assessment": {
+                            "type": "string",
+                            "const": "unverified_applicability"
+                          },
+                          "synthetic": {
+                            "type": "boolean"
+                          },
+                          "prototype_only": {
+                            "type": "boolean"
+                          },
+                          "legacy": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "additionalProperties": false,
+                            "required": [
+                              "legacy_id",
+                              "reference",
+                              "source_id",
+                              "origin_url"
+                            ],
+                            "properties": {
+                              "legacy_id": {
+                                "type": "string"
+                              },
+                              "reference": {
+                                "type": "string"
+                              },
+                              "source_id": {
+                                "type": "string"
+                              },
+                              "origin_url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "position in this response (1 = first)"
+                          },
+                          "match": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "lexical_rank",
+                              "semantic_rank",
+                              "semantic_score",
+                              "fusion_score",
+                              "best_chunk"
+                            ],
+                            "description": "The engine's own rank signals (diagnostic only; not relevance, truth or approval). null = not produced by the engine used.",
+                            "properties": {
+                              "lexical_rank": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "semantic_rank": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "semantic_score": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "fusion_score": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "best_chunk": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "description": "semantic engine: the chunk that scored highest, as character offsets into `text` (text is never cut)"
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "document_id",
+                          "content_hash",
+                          "text_hash",
+                          "material_type",
+                          "title",
+                          "text",
+                          "reference",
+                          "original_url",
+                          "source_id",
+                          "source_name",
+                          "attribution",
+                          "language",
+                          "metadata",
+                          "grades",
+                          "review_status",
+                          "review_label",
+                          "inference_limits",
+                          "assessment",
+                          "synthetic",
+                          "prototype_only",
+                          "legacy",
+                          "rank",
+                          "match"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "engine": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "requested": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            null,
+                            "lexical",
+                            "semantic",
+                            "hybrid"
+                          ],
+                          "description": "null = not given (default used)"
+                        },
+                        "used": {
+                          "type": "string",
+                          "enum": [
+                            "lexical",
+                            "semantic",
+                            "hybrid"
+                          ],
+                          "description": "always the requested engine (no fallback)"
+                        },
+                        "engine_id": {
+                          "type": "string",
+                          "enum": [
+                            "E_LEXICAL_V1",
+                            "E_SEMANTIC_V1",
+                            "E_HYBRID_V1",
+                            "E_LEXICAL_V2",
+                            "E_HYBRID_V2",
+                            "E_SEMANTIC_V2"
+                          ],
+                          "description": "V1 ids without a material-type filter; with a filter, lexical and hybrid report E_LEXICAL_V2 / E_HYBRID_V2 (S8.1: filter applied during candidate generation)"
+                        },
+                        "default_engine": {
+                          "type": "string",
+                          "const": "lexical"
+                        },
+                        "fallback": {
+                          "type": "boolean",
+                          "const": false
+                        },
+                        "route": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "lexical | semantic | hybrid | lexical_only (E_HYBRID_V1 serves a resolved Quran/hadith reference through its lexical path, rule Q2) | reference (E_SEMANTIC_V2 returns the resolved reference target; model not called) | reference_failed"
+                        },
+                        "semantic_invoked": {
+                          "type": "boolean"
+                        },
+                        "index_id": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "filter_stage": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            null,
+                            "candidate_generation"
+                          ],
+                          "description": "null = no material-type filter; candidate_generation = the filter was applied before ranking (all engines since S8.1)"
+                        },
+                        "knowledge_fingerprint": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "elapsed_ms": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "requested",
+                        "used",
+                        "engine_id",
+                        "default_engine",
+                        "fallback",
+                        "route",
+                        "semantic_invoked",
+                        "index_id",
+                        "filter_stage",
+                        "knowledge_fingerprint",
+                        "elapsed_ms"
+                      ]
+                    },
+                    "reference": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "description": "Quran / hadith reference recognition (frozen E4 rules, all engines; E_SEMANTIC_V2 since the Sprint 8 closeout). not_found / ambiguous / type_mismatch references return no documents.",
+                      "required": [
+                        "detected",
+                        "status"
+                      ],
+                      "properties": {
+                        "detected": {
+                          "type": "boolean"
+                        },
+                        "status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "enum": [
+                            null,
+                            "resolved",
+                            "not_found",
+                            "ambiguous",
+                            "type_mismatch"
+                          ],
+                          "description": "type_mismatch (S8.1): the reference points to a material type that is not in material_types; no documents are returned"
+                        },
+                        "candidates": {
+                          "type": "array"
+                        },
+                        "reference_material_types": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "requested_material_types": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "detail": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "ranking": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "method",
+                        "meaning"
+                      ],
+                      "properties": {
+                        "method": {
+                          "type": "string",
+                          "enum": [
+                            "exact_reference",
+                            "exact_reference_plus_lexical",
+                            "lexical_coverage_ranked",
+                            "reference_not_found",
+                            "reference_ambiguous",
+                            "no_searchable_terms",
+                            "semantic_dense",
+                            "hybrid_fused",
+                            "reference_type_mismatch"
+                          ]
+                        },
+                        "meaning": {
+                          "type": "string",
+                          "const": "relevance_only_not_truth"
+                        }
+                      }
+                    },
+                    "requires_pre_use_validation": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "answer_policy": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "contract_version",
+                    "mode",
+                    "status",
+                    "retrieval_id",
+                    "release_id",
+                    "profile",
+                    "expires_at",
+                    "results",
+                    "engine",
+                    "reference",
+                    "ranking",
+                    "requires_pre_use_validation",
+                    "answer_policy"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. `detail` names the field; `error` is invalid_request or unsupported_parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong reader token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body empty or larger than 65536 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type must be application/json with a Content-Length (no chunked bodies).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "knowledge_unavailable: no active knowledge release or it cannot be read (retryable). engine_unavailable: the requested engine cannot serve; `reason` says why (semantic_dependencies_missing, semantic_model_unavailable, semantic_index_unavailable, semantic_index_incompatible, semantic_index_corrupt, semantic_runtime_unavailable) and `engine` names it. No other engine is used instead.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Search the Basira knowledge base (Quran, hadith, fatwas and any other registered type) with the lexical, semantic or hybrid engine. Results are source texts with references, not answers, not proof of applicability and not scholarly approval. Preserve review_status and hadith grades as given; a missing grade means \"no grade recorded\". Cite the source and call validate_evidence before use.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "query"
+                ],
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000,
+                    "description": "Search text, or a Quran reference such as 2:256."
+                  },
+                  "top_k": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20,
+                    "default": 5
+                  },
+                  "material_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "enum": [
+                        "fatwa",
+                        "hadith_text",
+                        "quran_text"
+                      ]
+                    },
+                    "uniqueItems": true,
+                    "maxItems": 50,
+                    "description": "Registered material types to search. Omitted or [] = all types."
+                  },
+                  "engine": {
+                    "type": "string",
+                    "enum": [
+                      "lexical",
+                      "semantic",
+                      "hybrid"
+                    ],
+                    "default": "lexical",
+                    "description": "Retrieval engine: lexical (E_LEXICAL_V1; E_LEXICAL_V2 with a material_types filter), semantic (E_SEMANTIC_V2) or hybrid (E_HYBRID_V1; E_HYBRID_V2 with a filter). The response field engine.used always equals the engine requested; an engine that cannot serve returns an error, never another engine's results."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "readerToken": []
+          }
+        ]
+      }
+    },
+    "/v2/evidence/validate": {
+      "post": {
+        "summary": "Validate cited documents against a receipt (tool validate_evidence).",
+        "operationId": "validate_evidence",
+        "responses": {
+          "200": {
+            "description": "Per-document integrity / availability result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "contract_version": {
+                      "type": "string",
+                      "const": "prototype-3"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "const": "local_knowledge_prototype"
+                    },
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "release_id": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        null,
+                        "invalid_or_expired_receipt",
+                        "release_changed",
+                        "citation_not_usable"
+                      ]
+                    },
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "document_id",
+                          "usable",
+                          "reason"
+                        ],
+                        "properties": {
+                          "document_id": {
+                            "type": "string"
+                          },
+                          "usable": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "reference_unchanged",
+                              "not_in_receipt",
+                              "missing_changed_or_disabled"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "contract_version",
+                    "mode",
+                    "allowed",
+                    "release_id",
+                    "reason",
+                    "results",
+                    "note"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. `detail` names the field; `error` is invalid_request or unsupported_parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or wrong reader token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body empty or larger than 65536 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type must be application/json with a Content-Length (no chunked bodies).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "knowledge_unavailable: no active knowledge release or it cannot be read (retryable). engine_unavailable: the requested engine cannot serve; `reason` says why (semantic_dependencies_missing, semantic_model_unavailable, semantic_index_unavailable, semantic_index_incompatible, semantic_index_corrupt, semantic_runtime_unavailable) and `engine` names it. No other engine is used instead.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Re-check that cited documents are unchanged, enabled and from the same knowledge release as the search. Integrity, identity, release and availability only — never relevance, scholarly or religious correctness.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "retrieval_id",
+                  "document_ids"
+                ],
+                "properties": {
+                  "retrieval_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "document_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "readerToken": []
+          }
+        ]
+      }
+    },
+    "/v1/evidence/retrieve": {
+      "post": {
+        "summary": "prototype-1 endpoint, retired.",
+        "operationId": "retired_v1_evidence_retrieve",
+        "responses": {
+          "410": {
+            "description": "Retired; `replacement` gives the prototype-2 path. See docs/MIGRATION_prototype-1_to_2.md.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": true,
+        "security": []
+      }
+    },
+    "/v1/evidence/validate": {
+      "post": {
+        "summary": "prototype-1 endpoint, retired.",
+        "operationId": "retired_v1_evidence_validate",
+        "responses": {
+          "410": {
+            "description": "Retired; `replacement` gives the prototype-2 path. See docs/MIGRATION_prototype-1_to_2.md.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Host or Origin header is not the local server (DNS-rebinding / cross-site protection).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown path.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    },
+                    "replacement": {
+                      "type": "string"
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "lexical",
+                        "semantic",
+                        "hybrid"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": true,
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "readerToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Local reader token from <data>/reader-token.txt (created on first `serve`)."
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+cli lexical E_LEXICAL_V1 5
+mcp lexical E_LEXICAL_V1 5
+http lexical E_LEXICAL_V1 5
+UI E_LEXICAL_V1
+UI E_LEXICAL_V2
+PASS default selection, ids, OpenAPI, receipt
+cli hybrid E_HYBRID_V1 5
+mcp hybrid E_HYBRID_V1 5
+explicit without model lexical E_LEXICAL_V1 5
+http hybrid E_HYBRID_V1 5
+UI E_HYBRID_V1
+UI E_HYBRID_V2
+PASS default selection, ids, OpenAPI, receipt

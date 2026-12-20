@@ -1,0 +1,23 @@
+{
+  "sqlite_integrity_check": "ok",
+  "fts5_integrity_check": "ok",
+  "documents": 71837,
+  "search_rows": 71837,
+  "search_rows_without_document": 0,
+  "search_id_mismatch": 0,
+  "orphan_provenance": 0,
+  "documents_without_provenance": 0,
+  "documents_without_identity": 0,
+  "orphan_identity": 0,
+  "orphan_grades": 0,
+  "unknown_types": 0,
+  "unknown_sources": 0,
+  "foreign_key_violations": 0,
+  "documents_checked": 71837,
+  "hash_failures": 0,
+  "validation_failures": 0,
+  "grade_projection_mismatches": 0,
+  "status": "passed",
+  "failed_checks": [],
+  "release_id": "rel-20261220T153241-7153b5"
+}

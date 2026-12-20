@@ -1,0 +1,22 @@
+{
+  "S0": {
+    "file": "basira-S0.zip",
+    "size": 58496836,
+    "sha256": "cea968c9aff51caf5f183999bb7067f3a5f4931b1bac4c6d321b0ca89d6861b0"
+  },
+  "model": {
+    "file": "basira-model.zip",
+    "size": 300602599,
+    "sha256": "d5a3b4b90fcbd311afdaed97da7b2baf65e1b3c49be3c8719018770aebbffb24"
+  },
+  "index": {
+    "file": "basira-index.zip",
+    "size": 218304510,
+    "sha256": "e12b8d7e7ca4b3a973f1bf6d04b5474b98155b23374029d504bf3ccf9f383179"
+  },
+  "verification": {
+    "file": "basira-verification.zip",
+    "size": 16510,
+    "sha256": "70c846870dd3e6fe14962dc19cdbf8cf6915a7afaa88d0d19fd744d6dc981bd0"
+  }
+}

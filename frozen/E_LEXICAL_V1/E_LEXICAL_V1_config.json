@@ -1,0 +1,73 @@
+{
+ "engine_id": "E_LEXICAL_V1",
+ "source_config_id": "E5_minus_H01 (\"E5 selected\")",
+ "frozen_at": "2026-12-19",
+ "status": "owner-approved reference lexical engine for the next phase (owner decision 2026-12-19T20:59Z); NOT installed as the production engine by this freeze",
+ "config": {
+  "weights": [
+   7,
+   1
+  ],
+  "type_boost": {},
+  "stopwords": "e0",
+  "strategy": "D",
+  "b_threshold": 5,
+  "reference": "e4",
+  "reference_fill": true,
+  "abstain": null,
+  "candidate_limit": 120,
+  "character_budget": 36000
+ },
+ "optional_disabled_by_default": {
+  "abstain": {
+   "rule": "top3_max_coverage",
+   "threshold": 0.5
+  },
+  "status": "experimental, disabled; re-evaluate after semantic/hybrid search"
+ },
+ "cheaper_alternative_kept": {
+  "strategy": "C",
+  "note": "E5C post-hoc, nDCG@10 0.6269 on v2; its latency was NOT measured directly (only E3C was timed)"
+ },
+ "not_included": [
+  "H01 type boost",
+  "H02 stopword variants"
+ ],
+ "pending_improvements_not_applied": [
+  "add alias \"سنن الترمذي\" -> tirmidhi",
+  "skip lexical fill for bare numeric references"
+ ],
+ "knowledge_release": {
+  "release_id": "rel-20261219T140537-fb78ee",
+  "db_sha256": "979386d336a89cd40d61c1c974399b591a507d61b9e04544d41cb334f7993c00",
+  "matches_release_manifest": true
+ },
+ "engine_code_sha256": {
+  "basira_exp/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "basira_exp/engine.py": "0a5861b1ece65cf2f4a61a8b957b858ecbdc26118b6ce84beafbe990826290b7",
+  "basira_exp/reference.py": "5cf664033b50935b6dcfda8ce983abb12b28b5e93d02e9b13b504d66908b1254",
+  "basira_exp/surahs.py": "8e33c6dc4b8905a7e87df3afb694a148874f708e3fb789ff95b71db3541a97b2",
+  "run_experiments.py": "2e66327b847d58a9df8e42583ac3822db4fd963733ad3c81e0ec7092d61abdea"
+ },
+ "e0_unified_dependencies_sha256": {
+  "P01/sprint2/basira/basira/knowledge.py": "8a9561a7c002af5cd4179fcb2bac68a10dea789a67405b02aa58b21d3a34091f",
+  "P01/sprint2/basira/basira/search.py": "0d568b6c398dbb3c8bd6a805654e736db4b347c459e11931db9cfb7e43af5f6e"
+ },
+ "sprint3_metrics_py_sha256": "d3253b8e6127c2b4e94acbf3843bb7bdc7a5bee8ac13baa1b502a89e1df1e3df",
+ "judgments": {
+  "version": "exploratory_ai_qrels_v2",
+  "sha256": "e2fadfb7168299b3be432994354e72dd3d7e02219d6d9883341c9233078eaf3d",
+  "records": 1369,
+  "review_status": "ai-suggested (exploratory; not human-reviewed)"
+ },
+ "dev_metrics_v2": {
+  "ndcg@10": 0.644,
+  "recall@10": 0.536,
+  "precision@10": 0.5646,
+  "mrr@10": 0.8056,
+  "hit_rate@10": 0.9375,
+  "judged_coverage@10": 1.0,
+  "ndcg@5": 0.6342
+ },
+ "split": "dev only; test set not opened"
+}

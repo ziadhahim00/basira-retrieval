@@ -1,0 +1,126 @@
+[S1-multilingual-e5-small-C1-tok256-o32-v1-ee2382eae6] chunks=1404 shards=1 done=0 todo=1 corrupt=0 resumed=False
+[S1-multilingual-e5-small-C1-tok256-o32-v1-ee2382eae6] shard 0 1/1 104.1s 2756 tok/s ETA 0.0 min
+test_concurrent_add_and_edit (test_closeout.TestConcurrentGrades.test_concurrent_add_and_edit) ... ok
+test_conflicting_concurrent_edits_second_is_refused (test_closeout.TestConcurrentGrades.test_conflicting_concurrent_edits_second_is_refused) ... ok
+test_two_concurrent_adds_keep_both (test_closeout.TestConcurrentGrades.test_two_concurrent_adds_keep_both) ... ok
+test_reimport_never_creates_new_uuid (test_closeout.TestReimportIdentity.test_reimport_never_creates_new_uuid) ... ok
+test_unprovable_identity_is_quarantined (test_closeout.TestReimportIdentity.test_unprovable_identity_is_quarantined) ... ok
+test_failed_release_leaves_no_journal_entry (test_closeout.TestRestore.test_failed_release_leaves_no_journal_entry) ... ok
+test_restore_cli_and_failures (test_closeout.TestRestore.test_restore_cli_and_failures) ... ok
+test_restore_reproduces_active_release (test_closeout.TestRestore.test_restore_reproduces_active_release) ... ok
+test_503_without_active_release (test_contract.Live.test_503_without_active_release) ... ok
+test_cli (test_contract.Live.test_cli) ... ok
+test_graded_hadith_returns_grades (test_contract.Live.test_graded_hadith_returns_grades) ... ok
+test_http_errors (test_contract.Live.test_http_errors) ... ok
+test_invalid_inputs_identical_everywhere (test_contract.Live.test_invalid_inputs_identical_everywhere) ... ok
+test_jurisdiction_rejected_with_clear_message (test_contract.Live.test_jurisdiction_rejected_with_clear_message) ... ok
+test_material_types_empty_or_missing_means_all (test_contract.Live.test_material_types_empty_or_missing_means_all) ... ok
+test_openapi_matches_implementation (test_contract.Live.test_openapi_matches_implementation) ... ok
+test_python_client (test_contract.Live.test_python_client) ... ok
+test_quran_reference_example (test_contract.Live.test_quran_reference_example) ... ok
+test_response_schema_and_references (test_contract.Live.test_response_schema_and_references) ... ok
+test_type_filtering (test_contract.Live.test_type_filtering) ... ok
+test_validate_flow_expiry_and_release_mismatch (test_contract.Live.test_validate_flow_expiry_and_release_mismatch) ... ok
+test_errors (test_contract.TestMCP.test_errors) ... ok
+test_stdio_session (test_contract.TestMCP.test_stdio_session) ... ok
+test_version_negotiation (test_contract.TestMCP.test_version_negotiation) ... ok
+test_same_rules_as_e0 (test_e0_parity.TestQueryProcessingParity.test_same_rules_as_e0) ... ok
+test_counts_and_no_test_data (test_e0_parity.TestRealRelease.test_counts_and_no_test_data) ... ok
+test_retrieval_does_not_modify_release (test_e0_parity.TestRealRelease.test_retrieval_does_not_modify_release) ... ok
+test_add_keeps_text_and_identity (test_grades.TestGrades.test_add_keeps_text_and_identity) ... ok
+test_add_rejections (test_grades.TestGrades.test_add_rejections) ... ok
+test_cli (test_grades.TestGrades.test_cli) ... ok
+test_edit_and_remove (test_grades.TestGrades.test_edit_and_remove) ... ok
+test_failed_grade_release_keeps_active (test_grades.TestGrades.test_failed_grade_release_keeps_active) ... ok
+test_find_and_show (test_grades.TestGrades.test_find_and_show) ... ok
+test_public_interfaces_cannot_edit (test_grades.TestGrades.test_public_interfaces_cannot_edit) ... ok
+test_source_update_keeps_manual_grades (test_grades.TestGrades.test_source_update_keeps_manual_grades) ... ok
+test_20_new_type_without_engine_change (test_incremental.TestExtensibility.test_20_new_type_without_engine_change) ... ok
+test_21_future_type_spec (test_incremental.TestExtensibility.test_21_future_type_spec) ... ok
+test_01_insert (test_incremental.TestOperations.test_01_insert) ... ok
+test_02_insert_with_natural_id (test_incremental.TestOperations.test_02_insert_with_natural_id) ... ok
+test_03_update_keeps_identity (test_incremental.TestOperations.test_03_update_keeps_identity) ... ok
+test_04_metadata_only_update_does_not_reindex (test_incremental.TestOperations.test_04_metadata_only_update_does_not_reindex) ... ok
+test_05_reimport_unchanged_batch (test_incremental.TestOperations.test_05_reimport_unchanged_batch) ... ok
+test_06_disable_explicit_only (test_incremental.TestOperations.test_06_disable_explicit_only) ... ok
+test_07_reject_invalid (test_incremental.TestOperations.test_07_reject_invalid) ... ok
+test_08_source_key_conflicts_quarantined (test_incremental.TestOperations.test_08_source_key_conflicts_quarantined) ... ok
+test_09_provenance_and_legacy_preserved (test_incremental.TestOperations.test_09_provenance_and_legacy_preserved) ... ok
+test_10_only_changed_items_reindexed (test_incremental.TestOperations.test_10_only_changed_items_reindexed) ... ok
+test_11_transaction_failure (test_incremental.TestReleases.test_11_transaction_failure) ... ok
+test_12_activation_failure (test_incremental.TestReleases.test_12_activation_failure) ... ok
+test_13_rollback (test_incremental.TestReleases.test_13_rollback) ... ok
+test_14_receipt_rejected_after_release_change (test_incremental.TestReleases.test_14_receipt_rejected_after_release_change) ... ok
+test_15_single_writer_lock (test_incremental.TestReleases.test_15_single_writer_lock) ... ok
+test_16_pinned_release_during_retrieval (test_incremental.TestReleases.test_16_pinned_release_during_retrieval)
+The engine reads ACTIVE once per call: a release switch between calls is seen by the next ... ok
+test_17_retrieval_never_writes_knowledge_db (test_incremental.TestRuntimeSeparation.test_17_retrieval_never_writes_knowledge_db) ... ok
+test_18_receipts_in_runtime_db_without_query_text (test_incremental.TestRuntimeSeparation.test_18_receipts_in_runtime_db_without_query_text) ... ok
+test_19_receipt_expiry_and_purge (test_incremental.TestRuntimeSeparation.test_19_receipt_expiry_and_purge) ... ok
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2011.43it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (568 > 512). Running this sequence through the model will result in indexing errors
+test_hybrid_filter_and_conflict (test_s81_filtering.TestHybridV2.test_hybrid_filter_and_conflict) ... ok
+test_semantic_v2_reference_guard (test_s81_filtering.TestHybridV2.test_semantic_v2_reference_guard)
+E_SEMANTIC_V2: ordinary queries keep the E_SEMANTIC_V1 ranking; references are handled before the model. ... ok
+test_filter_applied_before_the_candidate_limit (test_s81_filtering.TestLexicalV2.test_filter_applied_before_the_candidate_limit)
+With a candidate limit smaller than the number of matching rows of other types, the V1 post-ranking filter ... ok
+test_filtered_uses_v2_and_only_requested_types (test_s81_filtering.TestLexicalV2.test_filtered_uses_v2_and_only_requested_types) ... ok
+test_future_material_type_is_generic (test_s81_filtering.TestLexicalV2.test_future_material_type_is_generic) ... ok
+test_product_code_equals_frozen_v2_snapshots (test_s81_filtering.TestLexicalV2.test_product_code_equals_frozen_v2_snapshots) ... ok
+test_reference_type_mismatch (test_s81_filtering.TestLexicalV2.test_reference_type_mismatch) ... ok
+test_reference_types_helper (test_s81_filtering.TestLexicalV2.test_reference_types_helper) ... ok
+test_subclass_without_types_equals_frozen_engine (test_s81_filtering.TestLexicalV2.test_subclass_without_types_equals_frozen_engine)
+The V2 class with no filter is the frozen engine (same candidates, same order) for every strategy step. ... ok
+test_types_reset_after_each_call (test_s81_filtering.TestLexicalV2.test_types_reset_after_each_call) ... ok
+test_unfiltered_is_v1_and_frozen (test_s81_filtering.TestLexicalV2.test_unfiltered_is_v1_and_frozen) ... ok
+test_valid_reference_with_filter_unchanged (test_s81_filtering.TestLexicalV2.test_valid_reference_with_filter_unchanged) ... ok
+test_default_is_lexical_and_prototype2_body_still_valid (test_sprint8_engines.TestContract.test_default_is_lexical_and_prototype2_body_still_valid) ... ok
+test_engine_parameter_validation (test_sprint8_engines.TestContract.test_engine_parameter_validation) ... ok
+test_receipt_and_validation_unchanged (test_sprint8_engines.TestContract.test_receipt_and_validation_unchanged) ... ok
+test_reference_failures_return_nothing (test_sprint8_engines.TestContract.test_reference_failures_return_nothing) ... ok
+test_requested_equals_used_lexical (test_sprint8_engines.TestContract.test_requested_equals_used_lexical) ... ok
+test_results_are_verbatim_rows (test_sprint8_engines.TestContract.test_results_are_verbatim_rows) ... ok
+test_tools_and_openapi_publish_engine (test_sprint8_engines.TestContract.test_tools_and_openapi_publish_engine) ... ok
+test_type_filter_respected (test_sprint8_engines.TestContract.test_type_filter_respected) ... ok
+test_e0_dependencies_byte_identical (test_sprint8_engines.TestFrozenWiring.test_e0_dependencies_byte_identical)
+The frozen lexical engine imports knowledge.py / search.py from this package: they must be the exact files ... ok
+test_frozen_code_imported_from_frozen_folders (test_sprint8_engines.TestFrozenWiring.test_frozen_code_imported_from_frozen_folders) ... ok
+test_frozen_constants (test_sprint8_engines.TestFrozenWiring.test_frozen_constants) ... ok
+test_frozen_folders_verify (test_sprint8_engines.TestFrozenWiring.test_frozen_folders_verify) ... ok
+test_no_llm_and_no_test_split (test_sprint8_engines.TestFrozenWiring.test_no_llm_and_no_test_split) ... ok
+test_concurrent_requests_serialised (test_sprint8_engines.TestResources.test_concurrent_requests_serialised) ... ok
+test_lexical_never_imports_model_code (test_sprint8_engines.TestResources.test_lexical_never_imports_model_code) ... ok
+test_release_change_drops_release_bound_objects (test_sprint8_engines.TestResources.test_release_change_drops_release_bound_objects) ... ok
+test_corrupt_index (test_sprint8_engines.TestUnavailable.test_corrupt_index) ... ok
+test_http_and_mcp_report_the_same_reason (test_sprint8_engines.TestUnavailable.test_http_and_mcp_report_the_same_reason) ... ok
+test_incompatible_index_refused (test_sprint8_engines.TestUnavailable.test_incompatible_index_refused)
+An approved-configuration index built for OTHER content is never used. ... ok
+test_missing_model (test_sprint8_engines.TestUnavailable.test_missing_model) ... ok
+test_no_index (test_sprint8_engines.TestUnavailable.test_no_index) ... ok
+test_01_content_fingerprint_after_rebuild (test_sprint8_real.Real.test_01_content_fingerprint_after_rebuild) ... ok
+test_02_http_three_engines (test_sprint8_real.Real.test_02_http_three_engines) ... ok
+test_03_filters_all_engines (test_sprint8_real.Real.test_03_filters_all_engines) ... ok
+test_04_references (test_sprint8_real.Real.test_04_references) ... ok
+test_05_engines_stats_openapi (test_sprint8_real.Real.test_05_engines_stats_openapi) ... ok
+test_06_mcp_stdio_real (test_sprint8_real.Real.test_06_mcp_stdio_real) ... ok
+test_07_cli_real (test_sprint8_real.Real.test_07_cli_real) ... ok
+test_08_same_interface_same_result (test_sprint8_real.Real.test_08_same_interface_same_result)
+HTTP, MCP-style call_tool and the CLI share one implementation: identical ranked ids per engine. ... ok
+test_09_repeated_loading (test_sprint8_real.Real.test_09_repeated_loading)
+Many calls and a second Engine in the same process: the model is loaded once (shared), each Engine loads ... ok
+test_10_s81_filter_and_reference_conflict_all_interfaces (test_sprint8_real.Real.test_10_s81_filter_and_reference_conflict_all_interfaces)
+S8.1: filtered lexical / hybrid = V2 engines (filter during candidate generation), unfiltered = V1; a ... ok
+test_11_semantic_v2_references_all_interfaces (test_sprint8_real.Real.test_11_semantic_v2_references_all_interfaces)
+Sprint 8 closeout: E_SEMANTIC_V2 reference guard over HTTP, MCP and CLI; ordinary queries unchanged. ... ok
+test_99_release_file_unchanged_by_reads (test_sprint8_real.Real.test_99_release_file_unchanged_by_reads) ... ok
+test_1_full_cycle (test_sprint8_updates.TestSyntheticUpdates.test_1_full_cycle) ... ok
+test_2_metadata_only_update_keeps_index (test_sprint8_updates.TestSyntheticUpdates.test_2_metadata_only_update_keeps_index) ... ok
+test_3_new_material_type_in_all_engines (test_sprint8_updates.TestSyntheticUpdates.test_3_new_material_type_in_all_engines) ... ok
+
+----------------------------------------------------------------------
+Ran 104 tests in 472.640s
+
+OK
+

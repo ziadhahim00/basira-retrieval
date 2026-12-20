@@ -1,0 +1,100 @@
+{
+ "engine_id": "E_SEMANTIC_V1",
+ "source_config_id": "S1_C1 (Sprint 5 \"S5 selected\")",
+ "frozen_at": "2026-12-20",
+ "status": "owner-approved reference semantic engine (owner decision 2026-12-20T05:33Z); dense only; E_LEXICAL_V1 remains the reference lexical engine; not installed as a production engine by this freeze",
+ "config": {
+  "model_id": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "weights_file": "model.safetensors",
+  "license": "MIT",
+  "dims": 384,
+  "max_seq_length": 512,
+  "query_prefix": "query: ",
+  "passage_prefix": "passage: ",
+  "embedding_input": "passage prefix + title + text (no synthetic additions; Quran text unmodified)",
+  "pooling": "mean (attention mask)",
+  "normalization": "L2",
+  "dtype": "float32",
+  "device": "cpu",
+  "inference": "eval() + torch.inference_mode(); no training",
+  "chunking": {
+   "chunking_config_id": "C1-tok256-o32-v1",
+   "kind": "token",
+   "target_tokens": 256,
+   "overlap_tokens": 32,
+   "description": "fixed token windows (256, overlap 32) for texts longer than 256 tokens"
+  },
+  "search": "exact NumPy dot product over all vectors (no ANN)",
+  "aggregation": "document score = max over its chunks, applied before top-K",
+  "top_k_kept": 20,
+  "trust_remote_code": false
+ },
+ "index": {
+  "index_id": "S1-multilingual-e5-small-C1-tok256-o32-v1-b18011771d",
+  "persistent_location": "P01/sprint5/semantic_indexes/S1-multilingual-e5-small-C1-tok256-o32-v1-b18011771d/",
+  "not_copied": "vectors.npy (211.2 MB) and chunks.jsonl (93.6 MB) stay in that single persistent location; this folder keeps the manifest, SHA256SUMS and the verification result",
+  "files": {
+   "vectors.npy": {
+    "sha256": "2cd93b3b650d4ca0d842bcc13bdf7b0434705827c004e8f15a4aae8cd39a00e1",
+    "bytes": 211200128
+   },
+   "chunks.jsonl": {
+    "sha256": "b5ccaf63c7d3e77d7022ecec931a8ebaaccd59ab90d8f140da8e882b154d98dd",
+    "bytes": 93617050
+   }
+  },
+  "n_documents": 71837,
+  "n_chunks": 137500,
+  "verified_2026_12_20": "sha256sum -c OK on all 3 files; semctl validate ok (full)"
+ },
+ "knowledge_release": {
+  "release_id": "rel-20261219T211223-1f345d",
+  "db_sha256": "527c3e57f0a1117000460b6873584c1b94cfc212743fbcb0ebe542740aa938dc",
+  "knowledge_fingerprint": {
+   "algorithm": "sha256(document_id|material_type|enabled|text_hash|sha256(title)) by doc_rowid",
+   "sha256": "b18011771dd1fb7cb9fbb32bbed53cad8ef569ab0b617d917c969cd73a43ef66",
+   "documents": 71837
+  },
+  "content_identical_to": "rel-20261219T140537-fb78ee (Sprint 2-4 release); see release_compat/"
+ },
+ "judgments": {
+  "version": "exploratory_ai_qrels_v3",
+  "records": 2418,
+  "sha256": "f55971acd1492bd603ca6fb3a595f782f73289785e0549db719229157e0455c0",
+  "review_status": "v2 records unchanged; 1,049 new records ai-suggested, not human-reviewed"
+ },
+ "dev_metrics_v3": {
+  "ndcg@10": 0.5194960504289309,
+  "recall@10": 0.3120378985656249,
+  "precision@10": 0.47500000000000003,
+  "mrr@10": 0.7571759259259259,
+  "hit_rate@10": 0.8541666666666666,
+  "ndcg@5": 0.5612432833727519,
+  "judged_coverage@10": 1.0
+ },
+ "environment": {
+  "python": "3.13.18",
+  "lock": "environment/requirements.lock.txt",
+  "key_packages": {
+   "torch": "2.16.0",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "safetensors": "0.8.0",
+   "huggingface_hub": "2.8.0",
+   "numpy": "2.5.5"
+  }
+ },
+ "not_included": [
+  "E5-base",
+  "BGE-M3",
+  "C0",
+  "C2",
+  "ANN/FAISS",
+  "fine-tuning",
+  "hybrid/RRF",
+  "reranking",
+  "abstention",
+  "matn/isnad separation"
+ ]
+}

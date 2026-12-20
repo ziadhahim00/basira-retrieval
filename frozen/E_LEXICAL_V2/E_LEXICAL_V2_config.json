@@ -1,0 +1,48 @@
+{
+ "engine_id": "E_LEXICAL_V2",
+ "mode": "lexical",
+ "base_engine": "E_LEXICAL_V1",
+ "base_engine_sha256sums_sha256": "c8d052aaa36484bd5f5bc073ea172045858e774e60f91d97f1bbc498e07f04b9",
+ "used_when": "engine=lexical with material_types (without a filter the product uses E_LEXICAL_V1 itself)",
+ "config": {
+  "base_config": {
+   "weights": [
+    7,
+    1
+   ],
+   "type_boost": {},
+   "stopwords": "e0",
+   "strategy": "D",
+   "b_threshold": 5,
+   "reference": "e4",
+   "reference_fill": true,
+   "abstain": null,
+   "candidate_limit": 120,
+   "character_budget": 36000
+  },
+  "filter_stage": "candidate_generation: every FTS5 MATCH gets AND d.material_type IN (...), so the 120-row limit applies to rows of the requested types",
+  "reference_type_conflict": "E4 reference whose material type is outside the filter -> reference_type_mismatch, no documents, no lexical fill",
+  "ranking_changes": "none"
+ },
+ "frozen_at": "2026-12-20",
+ "status": "owner-approved (Sprint 8 closeout, 2026-12-20T11:55Z). Product engine; the V1 freezes are kept unchanged.",
+ "evaluation_status": "dev set (56 queries) with exploratory_ai_qrels_v4: exploratory AI-assisted judgments, NOT a human-validated benchmark. The test set was never opened.",
+ "code": {
+  "file": "code/filtered.py",
+  "sha256": "5fd93c8e04002d3a9c13b8fc2038f22f25b072b57c1f312a14119afbb22a7dee",
+  "product_copy": "P01/sprint8/basira/basira/filtered.py (must stay byte-identical; tested)",
+  "wiring": "P01/sprint8/basira/basira/engines.py (EngineSet.run)"
+ },
+ "knowledge": {
+  "content_fingerprint": "b18011771dd1fb7cb9fbb32bbed53cad8ef569ab0b617d917c969cd73a43ef66",
+  "documents": 71837,
+  "release_built_from": "P01/canonical (S0); data not copied"
+ },
+ "contract": "prototype-3 (Sprint 8, additive S8.1 / closeout fields)",
+ "large_artifacts_not_copied": [
+  "knowledge.db (rebuilt from P01/canonical)",
+  "vector index S1-multilingual-e5-small-C1-tok256-o32-v1-b18011771d (P01/sprint5/semantic_indexes)",
+  "model intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3 (HF cache)"
+ ],
+ "reproduce": "see README.md; reproduce.py compares the product with raw/<ID>_dev_rankings.jsonl"
+}

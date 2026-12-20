@@ -1,0 +1,16 @@
+test_all_versions (__main__.Core.test_all_versions) ... ok
+test_normalize (__main__.Core.test_normalize) ... ok
+test_profile (__main__.Core.test_profile) ... ok
+test_schema (__main__.Core.test_schema) ... ok
+test_sqlite (__main__.Core.test_sqlite) ... ok
+test_e0_dependencies_byte_identical (test_sprint8_engines.TestFrozenWiring.test_e0_dependencies_byte_identical)
+The frozen lexical engine imports knowledge.py / search.py from this package: they must be the exact files ... ok
+test_frozen_code_imported_from_frozen_folders (test_sprint8_engines.TestFrozenWiring.test_frozen_code_imported_from_frozen_folders) ... ok
+test_frozen_constants (test_sprint8_engines.TestFrozenWiring.test_frozen_constants) ... ok
+test_frozen_folders_verify (test_sprint8_engines.TestFrozenWiring.test_frozen_folders_verify) ... ok
+test_no_llm_and_no_test_split (test_sprint8_engines.TestFrozenWiring.test_no_llm_and_no_test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.417s
+
+OK

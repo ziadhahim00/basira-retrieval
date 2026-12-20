@@ -1,0 +1,61 @@
+{
+  "real_release": "rel-20261220T131837-d0b755",
+  "copy_seconds": 0.2,
+  "ingest_insert": {
+    "seconds": 16.0,
+    "ops": {
+      "INSERT": 4,
+      "UPDATE": 0,
+      "SKIP": 0,
+      "DISABLE": 0,
+      "REJECT": 0,
+      "QUARANTINE": 0
+    }
+  },
+  "ingest_disable": {
+    "ops": {
+      "INSERT": 0,
+      "UPDATE": 0,
+      "SKIP": 0,
+      "DISABLE": 1,
+      "REJECT": 0,
+      "QUARANTINE": 0
+    }
+  },
+  "before_index_update": {
+    "semantic": "semantic_index_incompatible",
+    "hybrid": "semantic_index_incompatible"
+  },
+  "lexical_finds_new": true,
+  "index_update": {
+    "status": "complete",
+    "documents_inserted": 3,
+    "documents_rechunked_changed": 0,
+    "documents_disabled_dropped": 0,
+    "documents_reused_unchanged": 71837,
+    "vectors_reused": 137500,
+    "vectors_encoded": 3,
+    "encode_seconds": 0.033,
+    "total_seconds": 3.719,
+    "source_index": "S1-multilingual-e5-small-C1-tok256-o32-v1-b18011771d",
+    "wall_seconds": 25.1
+  },
+  "after_index_update": {
+    "semantic": {
+      "finds_new_F1": true,
+      "returns_disabled_F4": false,
+      "index_id": "S1-multilingual-e5-small-C1-tok256-o32-v1-ca3c1b297d"
+    },
+    "hybrid": {
+      "finds_new_F1": true,
+      "returns_disabled_F4": false,
+      "index_id": "S1-multilingual-e5-small-C1-tok256-o32-v1-ca3c1b297d"
+    },
+    "lexical": {
+      "finds_new_F1": true,
+      "returns_disabled_F4": false,
+      "index_id": null
+    }
+  },
+  "real_db_unchanged": true
+}

@@ -1,0 +1,4 @@
+f7490d4874f36a25f2c87137673f95e267476d8c2b7e93f53912319fabdb0ced  ./E_LEXICAL_V2_config.json
+5fd93c8e04002d3a9c13b8fc2038f22f25b072b57c1f312a14119afbb22a7dee  ./code/filtered.py
+2475d168f14fe792a5844699218c8467965c057dd1c1fb4e81c5ec52c26683e4  ./raw/E_LEXICAL_V2_dev_rankings.jsonl
+480de9e7cfe0155a88eb4b5de5d2953bcc9c89af1d1b750b328afdbb91d00c16  ./reproduce.py
